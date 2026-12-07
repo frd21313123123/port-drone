@@ -63,6 +63,7 @@ jobs:
           name: DroneFlames-${{ steps.v.outputs.version }}
           path: dist/*
           if-no-files-found: error
+          retention-days: ${{ steps.v.outputs.release == 'true' && 1 || 3 }}
 
   release:
     needs: build
